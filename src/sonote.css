@@ -108,6 +108,7 @@ html.sn-lock .ch-fab{display:none!important}
 #snRoot .sn-pen .sn-hlink{stroke:rgba(250,204,21,.45);stroke-width:20}
 mark.sn-hl{background:rgba(250,204,21,.5);color:inherit;padding:3px 0;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .sn-pbar .at{color:var(--accent);font-size:21px}
+.sn-pbar .finger{font-size:20px}.sn-pbar .finger[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
 #snRoot.writing .sn-scroll{cursor:default;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #snRoot.writing .sn-paper{padding-bottom:60vh}
 .sn-tools{position:relative;height:0;z-index:1;flex:none}

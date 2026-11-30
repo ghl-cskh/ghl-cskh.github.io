@@ -29,5 +29,5 @@ a2 = 'plansOf,staffName,fmtDay,logTime,logTs,quick,toast,renderAll});\n'
 rep(a2, a2 + '\n' + s_helper)
 # 5. tăng số phiên bản để máy đang mở app tự tải bản mới
 old_v = '48' if '<meta name="app-v" content="48">' in s else '51'      # app cũ (Firebase) còn số 48 sau chuỗi vá
-rep('<meta name="app-v" content="%s">' % old_v, '<meta name="app-v" content="55">')
+rep('<meta name="app-v" content="%s">' % old_v, '<meta name="app-v" content="56">')
 open(dst, 'w').write(s); print('p54 ok')
