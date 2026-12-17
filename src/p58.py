@@ -1,4 +1,4 @@
-"""p58: thu hồi báo cáo đã gửi trong khung chat; báo cáo đó cũng biến mất khỏi tab Báo cáo. Dùng chung app cũ và mới.
+"""p58: thu hồi báo cáo đã gửi trong khung chat (chạm 2 lần để hiện nút); báo cáo đó cũng biến mất khỏi tab Báo cáo. Dùng chung app cũ và mới.
 - Chỉ người có nội dung trong báo cáo, chỉ trong ngày (giống quy định "chỉ sửa được báo cáo trong ngày").
 - Báo cáo chỉ có mình ghi: ẩn hẳn (đánh dấu mergedInto="thu_hoi", vẫn còn trong kho để khôi phục khi cần).
 - Người khác cũng ghi trong báo cáo đó: chỉ rút phần nói chuyện của mình, giữ phần của người khác.
@@ -46,20 +46,9 @@ function recallLog(sid,lid){
 }
 '''
 rep('/* ----- Sự kiện ----- */\nconst vv=window.visualViewport;', fn + '/* ----- Sự kiện ----- */\nconst vv=window.visualViewport;')
-# chạm giữ 1,5 giây để hiện nút; bấm nút để thu hồi; chạm chỗ khác thì ẩn nút
+# chạm 2 lần liền vào báo cáo của mình thì hiện nút; bấm nút để thu hồi; chạm chỗ khác thì ẩn nút
 rep('$("chThread").onclick=e=>{ const at=e.target.closest(".ch-at[data-o]");',
-    '$("chThread").onclick=e=>{ if(ch.held){ ch.held=false; return; }                 // nhả tay sau khi giữ: không tính là bấm\n  const th=e.target.closest("[data-thu]"); if(th){ const [sid,lid]=th.dataset.thu.split("|"); ch.thu=""; recallLog(sid,lid); return; }\n  if(ch.thu){ ch.thu=""; renderThread(false); return; }\n  const at=e.target.closest(".ch-at[data-o]");')
-rep('/* ----- Sự kiện ----- */\nconst vv=window.visualViewport;', '''/* ----- Chạm giữ 1,5 giây ----- */
-(()=>{ const el=$("chThread"); let t=0, x=0, y=0; const stop=()=>{ clearTimeout(t); t=0; };
-  el.addEventListener("pointerdown",e=>{ stop(); ch.held=false; const b=e.target.closest(".ch-b"), m=b&&b.querySelector("[data-lp]"); if(!m||e.target.closest("[data-thu]")||e.button>0) return;
-    const key=m.dataset.lp; x=e.clientX; y=e.clientY;
-    t=setTimeout(()=>{ t=0; ch.held=true; ch.thu=key; try{ navigator.vibrate&&navigator.vibrate(40); }catch(_){} renderThread(false); },1500); });
-  el.addEventListener("pointermove",e=>{ if(t&&Math.hypot(e.clientX-x,e.clientY-y)>10) stop(); });         // đang vuốt để cuộn thì thôi
-  ["pointerup","pointercancel","pointerleave","scroll"].forEach(n=>el.addEventListener(n,stop,{passive:true}));
-  el.addEventListener("contextmenu",e=>{ const b=e.target.closest(".ch-b"); if(b&&b.querySelector("[data-lp]")) e.preventDefault(); });   // không bật menu sao chép của điện thoại
-})();
-/* ----- Sự kiện ----- */
-const vv=window.visualViewport;''')
+    '$("chThread").onclick=e=>{ const th=e.target.closest("[data-thu]"); if(th){ const [sid,lid]=th.dataset.thu.split("|"); ch.thu=""; recallLog(sid,lid); return; }\n  const bb=e.target.closest(".ch-b"), mk=bb&&bb.querySelector("[data-lp]");\n  if(mk && !e.target.closest(".ch-at")){ const k=mk.dataset.lp, now=Date.now();\n    if(ch.tapK===k && now-ch.tapT<500){ ch.tapK=""; ch.thu=k; try{ navigator.vibrate&&navigator.vibrate(40); }catch(_){} renderThread(false); return; }\n    ch.tapK=k; ch.tapT=now; if(ch.thu&&ch.thu!==k){ ch.thu=""; renderThread(false); } return; }\n  if(ch.thu){ ch.thu=""; renderThread(false); return; }\n  const at=e.target.closest(".ch-at[data-o]");')
 rep('.ch-b .ch-meta{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}',
-    '.ch-b .ch-meta{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}\n.ch-thu{display:block;margin:6px 0 0 auto;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:4px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}.ch-b:has(.ch-lp){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}')
+    '.ch-b .ch-meta{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}\n.ch-thu{display:block;margin:6px 0 0 auto;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:4px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}.ch-b:has(.ch-lp){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}')
 open(dst, 'w').write(s); print('p58 ok')
