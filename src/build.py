@@ -24,6 +24,7 @@ subprocess.run(['python3', D+'p54.py', D+'_app.html', D+'_app.html'], check=True
 subprocess.run(['python3', D+'p57.py', D+'_app.html', D+'_app.html'], check=True)   # v57: chuông báo khi có thay đổi
 subprocess.run(['python3', D+'p58.py', D+'_app.html', D+'_app.html'], check=True)   # v58: thu hồi báo cáo trong chat
 subprocess.run(['python3', D+'p59.py', D+'_app.html', D+'_app.html'], check=True)   # v59: bỏ nút điểm danh hàng loạt
+subprocess.run(['python3', D+'p60.py', D+'_app.html', D+'_app.html'], check=True)   # v60: bỏ nút Zalo, Chụp hình ở đầu trang
 # 3. app quản trị
 open(D+'_admin.html', 'w').write(open(D+'admin.html').read().replace('KHO_GS=__KHO_GS__', 'KHO_GS='+js(kho)))
 # 4. nén và chép ra trang
@@ -45,4 +46,5 @@ subprocess.run(['python3', D+'p54.py', OUT+'index.html', OUT+'index.html'], chec
 subprocess.run(['python3', D+'p57.py', OUT+'index.html', OUT+'index.html'], check=True)   # v57: chuông báo
 subprocess.run(['python3', D+'p58.py', OUT+'index.html', OUT+'index.html'], check=True)   # v58: thu hồi báo cáo trong chat
 subprocess.run(['python3', D+'p59.py', OUT+'index.html', OUT+'index.html'], check=True)   # v59: bỏ nút điểm danh hàng loạt
+subprocess.run(['python3', D+'p60.py', OUT+'index.html', OUT+'index.html'], check=True)   # v60: bỏ nút Zalo, Chụp hình ở đầu trang
 print('Xong: index.html, 404.html, quan-tri/index.html, apps-script/Kho.gs')
